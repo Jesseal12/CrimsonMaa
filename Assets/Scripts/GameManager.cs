@@ -8,16 +8,7 @@ public class GameManager : MonoBehaviour
 
 
 
-    // function that adds values from list 2 to list1
-    public void CopyArray(GameObject[] list1, GameObject[] list2)
-    {
-
-
-        list1 = list2;
-        
-
-    }
-
+    
     private void Awake()
     {
         if (GM == null)

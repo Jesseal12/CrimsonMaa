@@ -31,7 +31,8 @@ public class PlayerControl : MonoBehaviour
 
     private void Awake()
     {
-
+        
+       
 
         gunScripts[0].gameObject.SetActive(true);
         currentGun = gunScripts[0];
@@ -108,8 +109,9 @@ public class PlayerControl : MonoBehaviour
        movement = moveAction.action.ReadValue<Vector2>();
        attack = attackAction.action.IsPressed();
        ray = Camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+        LayerMask mask = LayerMask.GetMask("Ground");
         RaycastHit hit;
-        if(Physics.Raycast(ray, out hit))
+        if(Physics.Raycast(ray, out hit,Mathf.Infinity,mask))
         {
             Vector3 position=hit.point;
            Vector3 positionCorrection = new Vector3(position.x,position.y+0.3f,position.z);

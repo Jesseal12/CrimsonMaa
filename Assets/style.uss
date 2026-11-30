@@ -1,20 +1,87 @@
-:root {
+#Menu{
+	display:none;
+}
+
+SettingContainer{
+	display : flex;
+}
+
+.menu-background{
+	position : absolute;
+	top: 0;
+	right: 0;
+	left:0;
+	bottom:0;
+	background-color : #767676;
+	flex-direction : column;
+	align-items : center;
+	justify-content : center;
+}
 
 
+.menu-content{
+	flex-grow:0;
+	flex-direction:column;
+	align-items : center;
+}
 
+.menu-content Slider{
 
+margin-bottom: 18px;
+}
 
+.horizontal-container Label{
+	margin-bottom : 0;
+}
 
+.horizontal-container{
+width : 100%;
+flex-direction: row;
+justify-content: space-between;
+align-items:center;
+margin-bottom : 8px;
 
+}
 
+.menu-title{
+	width:100%;
+ flex-grow : 0;
+ font-size: 48px;
+ color: orange;
+ -unity-text-align : middle-center;
+ margin-bottom : 24px;
 
+}
 
+.button-panel{
+flex-grow : 0;
+flex-shrink: 0;
+width :  100%;
+max-width : 90%;
+padding: 20px;
+background-color : rgb(23,23,23);
+border-radius:8px;
+flex-direction: column;
 
+}
 
+.button-panel Label{
 
+color:white;
+margin-bottom : 0;
+}
 
+.menu-button{
+	height : 48px;
+	margin-bottom:10px;
+	background-color : BDBDBD;
+	color: grey;
+	font-size : 18px;
+	-unity-text-align: middle-center;
+	border-radius : 4px;
 
+}
+.menu-button-hover{
 
-
-
+background-color : white;
 }

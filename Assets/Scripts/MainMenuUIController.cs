@@ -6,7 +6,7 @@ public class MainMenuUIController : MonoBehaviour
 {
     [SerializeField] private ScenePathSo _gameplaySceneSo;
     [SerializeField] private PanelRenderer _panelRenderer;
-
+    [SerializeField] private AudioVolumeController _audio;
 
     private VisualElement _mainMenu, settingsMenu;
     private Button _play, _settings, _quit, _back;
@@ -23,32 +23,40 @@ public class MainMenuUIController : MonoBehaviour
     private void OnDisable()
     {
         if(_panelRenderer!=null) _panelRenderer.UnregisterUIReloadCallback(OnUIReload);
+        UnSubscribe();
     }
 
     private void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
     {
         UnSubscribe();
 
-        _mainMenu = root.Q<VisualElement>("MenuContent");
-        settingsMenu = root.Q<VisualElement>("SettingsContent");
+        _mainMenu = root.Q<VisualElement>("Menu");
+        settingsMenu = root.Q<VisualElement>("SettingContainer");
         _play = root.Q<Button>("PlayButton");
         _settings = root.Q<Button>("SettingsButton");
-        _quit = root.Q<Button>("quit");
-        _back = root.Q<Button>("back");
+        _quit = root.Q<Button>("QuitButton");
+        _back = root.Q<Button>("BackButton");
         _volumeSlider = root.Q<Slider>("VolumeSlider");
         _soundToggle = root.Q<Toggle>("SoundToggle");
-        _volumeValue = root.Q<Label>("Value");
+        _volumeValue = root.Q<Label>("VolumeValue");
 
         _play.clicked += Play;
         _settings.clicked += Settings;
         _quit.clicked += Quit;
         _back.clicked += Back;
+        _volumeSlider.RegisterValueChangedCallback(OnVolumeChanged);
+        _soundToggle.RegisterValueChangedCallback(OnSoundChanged);
+
+        UpdateSettings();
         _mainMenu.style.display = DisplayStyle.Flex;
         settingsMenu.style.display = DisplayStyle.None;
     }
 
 
-
+    private void Start()
+    {
+        ApplyAudio();
+    }
     private void UnSubscribe()
     {
         if(_play!=null) _play.clicked -= Play;
@@ -61,11 +69,45 @@ public class MainMenuUIController : MonoBehaviour
     }
     private void OnVolumeChanged(ChangeEvent<float>evt)
     {
-
+       GameSettingsStorage.current.masterVolume = evt.newValue;
+        SetVolumeLabel();
+        ApplyAudio();
     }
-    private void OnSoundChanged(ChangeEvent<bool> evt)
+
+
+    private void SetVolumeLabel()
     {
 
+        float volume = GameSettingsStorage.current.masterVolume;
+        float db = 20f * Mathf.Log10(Mathf.Max(volume, 0.0001f));
+        _volumeValue.text = $"{db:0.0} dB";
+
+
+
+    }
+
+    private void ApplyAudio()
+    {
+        GameSettings data = GameSettingsStorage.current;
+        _audio.Apply(data.masterVolume, data.soundEnabled);
+
+    }
+    private void UpdateSettings()
+    {
+
+        GameSettings data = GameSettingsStorage.current;
+        _volumeSlider.SetValueWithoutNotify(data.masterVolume);
+        _soundToggle.SetValueWithoutNotify(data.soundEnabled);
+        _volumeSlider.SetEnabled(data.soundEnabled);
+        SetVolumeLabel();
+
+    }
+
+    private void OnSoundChanged(ChangeEvent<bool> evt)
+    {
+        GameSettingsStorage.current.soundEnabled = evt.newValue;
+        _volumeSlider.SetEnabled(evt.newValue);
+        ApplyAudio();
     }
    
 
@@ -89,6 +131,9 @@ public class MainMenuUIController : MonoBehaviour
 
     private void Back()
     {
+        GameSettingsStorage.Save();
+        _mainMenu.style.display = DisplayStyle.Flex;
+        settingsMenu.style.display = DisplayStyle.None;
 
     }
 
@@ -98,10 +143,10 @@ public class MainMenuUIController : MonoBehaviour
         public static class Class1
         {
 
-            public const string MenuContent = "MenuContent";
+            public const string MenuContent = "Menu";
         }
 
-        public static class CLass2
+        public static class Class2
         {
 
         }

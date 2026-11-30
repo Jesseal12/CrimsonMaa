@@ -1,13 +1,25 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/style.uss?fileID=7433441132597879392&amp;guid=a7848d03de37f8a4e9831508cb72df76&amp;type=3#style"/>
-    <ui:VisualElement name="background" style="flex-grow: 1;">
-        <ui:VisualElement name="Menu" style="flex-grow: 1;">
-            <ui:Label text="Label"/>
-            <ui:VisualElement name="ButtonPannel" style="flex-grow: 1;">
-                <ui:Button text="Play"/>
-                <ui:Button text="Options"/>
-                <ui:Button text="Quit"/>
+    <ui:VisualElement name="background" class="menu-background" style="flex-grow: 1;">
+        <ui:VisualElement name="Menu" class="menu-content" style="flex-grow: 1;">
+            <ui:Label text="Label" name="MenuTitle" class="menu-title"/>
+            <ui:VisualElement name="ButtonPannel" class="button-panel" style="flex-grow: 1;">
+                <ui:Button text="Play" name="PlayButton" class="menu-button"/>
+                <ui:Button text="Settings" name="SettingsButton" double-click-selects-word="true" class="menu-button"/>
+                <ui:Button text="Quit" name="QuitButton" class="menu-button"/>
             </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="SettingContainer">
+        <ui:VisualElement name="SettingInteract" class="button-panel">
+            <ui:Toggle label="Play sound" name="SoundToggle"/>
+            <ui:VisualElement name="VolumeTContainer" class="horizontal-container">
+                <ui:Label text="Master Volume" name="VolumeLabel" double-click-selects-word="true"/>
+                <ui:Label text="0.0 db" name="VolumeValue"/>
+            </ui:VisualElement>
+            <ui:Slider label="Volume" value="0.5" high-value="1" name="VolumeSlider"/>
+            <ui:Button text="Back" name="BackButton" class="menu-button"/>
+            <ui:Label text="Settings" name="SettingLabel" enable-rich-text="true" class="menu-title"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
