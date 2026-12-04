@@ -3,15 +3,17 @@ using UnityEngine;
 public class muzzle : MonoBehaviour
 {
    [SerializeField] private PlayerControl playerControl;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private gun parentGun;
+
    
+
     private void OnEnable()
     {
-        playerControl.GetTransform();
+       parentGun.GetTransform(gameObject.transform);
     }
 
     private void OnDisable()
     {
-        playerControl.GetTransform();
+        parentGun.GetTransform(gameObject.transform);
     }
 }

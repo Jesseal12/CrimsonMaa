@@ -9,10 +9,9 @@ public class PlayerControl : MonoBehaviour
     [SerializeField] private float rotatePlayer;
     private Vector2 movement;
     private bool attack;
-    [SerializeField] Transform currentMuzzle; 
     private Ray ray;
     public GameObject mousePos;
-    [SerializeField] private GameObject bulletToBeShot;
+
     [SerializeField] private gun[] gunScripts;
     [SerializeField] private gun currentGun;
    
@@ -48,43 +47,8 @@ public class PlayerControl : MonoBehaviour
         
     }
 
+    
 
-
-    public void GetTransform()
-    {
-        if (currentMuzzle == null)
-        {
-            currentMuzzle = gameObject.transform;
-        } else if (currentMuzzle != null)
-        {
-            currentMuzzle = null;
-        }
-        else
-        {
-
-            print("how did we get here");
-        }
-          
-
-        /* intention is to have muzzles a mostly empty script that calls this function OnEnable and OnDisable.
-         Logically we are disabling and enabling guns. to ensure no problems appear I empty the currentmuzzle
-        transform. When we swap guns the gun gets disabled and muzzle gets emptied. When we enable the object once
-        more tranform gets set. Maybe there is no problem with muzzle already being assigned.
-         
-         
-         */
-
-
-    }
-
-
-    // setting bullet so that we may alter the bullet before firing it. Setting bullet on gun's end would be tricky
-    public void SetBullet(GameObject bullet)
-    {
-        bulletToBeShot = bullet;
-
-    }
-    // we have multiple guns so we make sure we have the correct gun active
     public void SwitchGun()
     { // we check which current gun is active on the scene and set it
         if (gunScripts[0].gameObject.activeSelf)
@@ -130,18 +94,30 @@ public class PlayerControl : MonoBehaviour
     {
         if (attack)
         {
-            currentGun.setBool(true); 
-            currentGun.SpawnBulet();
-            currentGun.setBool(false);
-            var scale = bulletToBeShot.GetComponent<Transform>();
-            var rb = bulletToBeShot.GetComponent<Rigidbody>();
-            Vector3 temp = currentMuzzle.transform.forward *projectileSpeed;
-            Vector3 shootDir= gameObject.transform.localEulerAngles*projectileSpeed;
-            if (shootDir.x == 0) { print("Nopeutta ammuksille ei ole asetettu"); }
-            rb.AddForce(temp, ForceMode.Impulse);
-            // shoot here!
+           
+          currentGun.Shoot();
+          // shoot here!
+        }
+
+        if (attackAction.action.WasReleasedThisFrame() == true)
+        {
+            currentGun.SetBool(true);
+            currentGun.Shoot();
 
         }
+        else
+        {
+           currentGun.SetBool(false);
+
+
+        }
+
+
+
+
+
+
+
 
         Vector3 dir = new(movement.x,0f, movement.y);
         Vector3 velocity = dir * 5f;
