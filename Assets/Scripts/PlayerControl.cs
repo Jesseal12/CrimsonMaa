@@ -1,20 +1,26 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SocialPlatforms;
+using UnityEngine.UI;
 public class PlayerControl : MonoBehaviour
 {
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference attackAction;
+    [SerializeField] private InputActionReference pauseAction;
+    [SerializeField] private InputActionReference gunSwap;
    // [SerializeField] private PlayerControlSettingsSo settingsSo;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private float rotatePlayer;
     private Vector2 movement;
     private bool attack;
     private Ray ray;
-    public GameObject mousePos;
+    [SerializeField] private GameObject mousePos;
 
+    [SerializeField] private Canvas pauseMenu;
     [SerializeField] private gun[] gunScripts;
     [SerializeField] private gun currentGun;
-   
+
+    [SerializeField ]private int PauseValue =1;
     
     [SerializeField] float projectileSpeed;
     
@@ -43,23 +49,26 @@ public class PlayerControl : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         moveAction.action.Enable();
         attackAction.action.Enable();
-
+        pauseAction.action.Enable();
+        gunSwap.action.Enable();
         
     }
 
     
 
     public void SwitchGun()
-    { // we check which current gun is active on the scene and set it
+    { // we check which current gun is active on the scene and set it as the active gun script
         if (gunScripts[0].gameObject.activeSelf)
         {
            gunScripts[0].gameObject.SetActive(false);
             gunScripts[1].gameObject.SetActive(true);
+            currentGun = gunScripts[1];
         }
         else if (gunScripts[1].gameObject.activeSelf)
         {
             gunScripts[1].gameObject.SetActive(false);
             gunScripts[0].gameObject.SetActive(true);
+            currentGun = gunScripts[0];
            
         }
            
@@ -82,14 +91,38 @@ public class PlayerControl : MonoBehaviour
             mousePos.transform.position = positionCorrection;
             
         }
-       
 
-      
-       
-     
+        // setting timescale trough pause button. we want it to check if bigger than 0 for different possible use cases
+        if (pauseAction.action.triggered == true)
+        {
+            PauseValue = PauseValue * -1;
+            if (PauseValue < 0)
+            {
+                Debug.Log("pausing time");
+                Time.timeScale = 0;
+                pauseMenu.gameObject.SetActive(true);
+
+            }
+            else if (PauseValue > 0)
+            {
+                pauseMenu.gameObject.SetActive(false);
+                Debug.Log("Time resumes");
+                Time.timeScale = 1;
+
+
+            }
+
+        }
+        if (gunSwap.action.triggered == true) {
+
+            SwitchGun();
         
+        }
+
+
     }
 
+    
     public void FixedUpdate()
     {
         if (attack)
@@ -101,6 +134,7 @@ public class PlayerControl : MonoBehaviour
 
         if (attackAction.action.WasReleasedThisFrame() == true)
         {
+            // we have to release the bullet being shot. 
             currentGun.SetBool(true);
             currentGun.Shoot();
 
@@ -111,14 +145,7 @@ public class PlayerControl : MonoBehaviour
 
 
         }
-
-
-
-
-
-
-
-
+       
         Vector3 dir = new(movement.x,0f, movement.y);
         Vector3 velocity = dir * 5f;
 
@@ -156,5 +183,7 @@ public class PlayerControl : MonoBehaviour
         // kun halutaan avata xp ui menu disablataan object
         moveAction.action.Disable();
         attackAction.action.Disable();
+        pauseAction.action.Disable();
+        gunSwap.action.Disable();
     }
 }

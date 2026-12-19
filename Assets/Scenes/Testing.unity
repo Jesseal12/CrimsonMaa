@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::muzzle
   playerControl: {fileID: 966941574}
-  parentGun: {fileID: 0}
+  parentGun: {fileID: 1481221328}
 --- !u!1 &157147711
 GameObject:
   m_ObjectHideFlags: 0
@@ -371,7 +371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::muzzle
   playerControl: {fileID: 966941574}
-  parentGun: {fileID: 0}
+  parentGun: {fileID: 2110215399}
 --- !u!1 &285071938
 GameObject:
   m_ObjectHideFlags: 0
@@ -508,13 +508,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
-  m_LocalRotation: {x: 0.5471779, y: -0, z: -0, w: 0.83701634}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: -16.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 66.347, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -1.7, y: 14.3}
@@ -736,7 +736,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &423293340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1258,15 +1258,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControl
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  pauseAction: {fileID: -7280815062930231808, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  gunSwap: {fileID: -3593875755915718409, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   rb: {fileID: 0}
   rotatePlayer: 5
-  currentMuzzle: {fileID: 0}
   mousePos: {fileID: 178825033}
-  bulletToBeShot: {fileID: 0}
+  pauseMenu: {fileID: 423293343}
   gunScripts:
   - {fileID: 1481221328}
   - {fileID: 2110215399}
   currentGun: {fileID: 0}
+  PauseValue: 1
   projectileSpeed: 5
   mask:
     serializedVersion: 2
@@ -1427,7 +1429,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 600, y: 600}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1133636951
 MonoBehaviour:
@@ -1449,7 +1451,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: cb029e536ed9813419649d1fed38df2f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1596,11 +1598,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::gun
   ammo: {fileID: 1089663315149480174, guid: f62130bbe69792246bc3b21e8bb9fa8d, type: 3}
-  muzzle: {fileID: 0}
+  muzzle: {fileID: 76353569}
   id: 1
   projectileSpeed: 5
   player: {fileID: 0}
   canSpawn: 1
+  Released: 0
   bulletToShoot: {fileID: 0}
   rb: {fileID: 0}
   bulletScale: {fileID: 0}
@@ -1762,11 +1765,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::gun
   ammo: {fileID: 1089663315149480174, guid: f62130bbe69792246bc3b21e8bb9fa8d, type: 3}
-  muzzle: {fileID: 0}
-  id: 1
+  muzzle: {fileID: 246030021}
+  id: 2
   projectileSpeed: 5
   player: {fileID: 0}
   canSpawn: 1
+  Released: 0
   bulletToShoot: {fileID: 0}
   rb: {fileID: 0}
   bulletScale: {fileID: 0}
