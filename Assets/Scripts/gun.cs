@@ -8,13 +8,20 @@ public class gun : MonoBehaviour
     [SerializeField] private int id;
     [SerializeField] float projectileSpeed=5f;
     [SerializeField] private PlayerControl player;
+
     [SerializeField] private bool canSpawn = true;
+
     [SerializeField] private bool Released = false;
+
     [SerializeField] private GameObject bulletToShoot;
+
     [SerializeField] private Rigidbody rb;
+
+    [SerializeField] private ammoScript ammoS;
+
     [SerializeField] private Transform bulletScale;
     private float timer = 0;
-    private float cooldown_gun_2=0.5f;
+    private float cooldown_gun=0.5f;
 
     private void Awake()
     {
@@ -23,14 +30,7 @@ public class gun : MonoBehaviour
     }
 
 
-    public int gunId()
-    {
-        
-
-        return id;
-
-
-    }
+   
    
     public void SetBool(bool update)
     {
@@ -64,19 +64,36 @@ public class gun : MonoBehaviour
         {
             gunShootID1();
         }
-        else if (id == 2) {
+        else if (id == 2)
+        {
 
             // setting up a timer for cooldown. Coroutines do not work since all the function calls still happen 
-            if (timer > cooldown_gun_2)
+            if (timer > cooldown_gun)
             {
                 gunShootID2();
             }
-            else {
+            else
+            {
 
                 timer += Time.deltaTime;
             }
-        
-        
+
+
+        }
+        else if (id == 3) {
+
+            if (timer > cooldown_gun)
+            {
+                gunShootID3();
+            }
+            else
+            {
+
+                timer += Time.deltaTime;
+            }
+
+
+
         }
     }
     private void gunShootID1()
@@ -125,6 +142,19 @@ public class gun : MonoBehaviour
     }
 
 
+    private void gunShootID3() {
+        bulletToShoot = Instantiate(ammo, muzzle.transform.position, Quaternion.identity);
+        rb = bulletToShoot.GetComponent<Rigidbody>();
+        ammoS = bulletToShoot.GetComponent<ammoScript>();
+        ammoS.getID(id);
+        Vector3 temp = muzzle.transform.forward * projectileSpeed;
+        rb.AddForce(temp, ForceMode.Impulse);
+        bulletToShoot = null;
+        ammoS = null;
+        timer = 0;
+
+
+    }
 
 
 

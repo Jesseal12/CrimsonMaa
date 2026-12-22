@@ -60,18 +60,28 @@ public class PlayerControl : MonoBehaviour
     { // we check which current gun is active on the scene and set it as the active gun script
         if (gunScripts[0].gameObject.activeSelf)
         {
-           gunScripts[0].gameObject.SetActive(false);
+            gunScripts[0].gameObject.SetActive(false);
             gunScripts[1].gameObject.SetActive(true);
             currentGun = gunScripts[1];
         }
         else if (gunScripts[1].gameObject.activeSelf)
         {
             gunScripts[1].gameObject.SetActive(false);
+            gunScripts[2].gameObject.SetActive(true);
+            currentGun = gunScripts[2];
+
+        }
+        else if (gunScripts[2].gameObject.activeSelf) {
+
+            gunScripts[2].gameObject.SetActive(false);
             gunScripts[0].gameObject.SetActive(true);
             currentGun = gunScripts[0];
-           
+        
+        
         }
-           
+           /* from code quality standpoint this is repetitive and with even more guns it does get messy.
+             For that reason limiting the amount of guns per level or different implementation is needed
+            */
         
     }
 

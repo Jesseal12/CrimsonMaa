@@ -29,7 +29,7 @@ public class MainMenuUIController : MonoBehaviour
     private void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
     {
         UnSubscribe();
-
+        
         _mainMenu = root.Q<VisualElement>("Menu");
         settingsMenu = root.Q<VisualElement>("SettingContainer");
         _play = root.Q<Button>("PlayButton");
@@ -39,7 +39,7 @@ public class MainMenuUIController : MonoBehaviour
         _volumeSlider = root.Q<Slider>("VolumeSlider");
         _soundToggle = root.Q<Toggle>("SoundToggle");
         _volumeValue = root.Q<Label>("VolumeValue");
-
+        // we subscribe to different buttons
         _play.clicked += Play;
         _settings.clicked += Settings;
         _quit.clicked += Quit;
@@ -114,7 +114,8 @@ public class MainMenuUIController : MonoBehaviour
 
     private void Play()
     {
-        //SceneManager.LoadScene(_gameplaySceneSo);
+        // SceneManager.LoadScene(_gameplaySceneSo.ToString());
+        SceneManager.LoadScene(1);
     }
 
     private void Quit() => Application.Quit();
