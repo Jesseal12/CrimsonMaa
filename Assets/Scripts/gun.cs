@@ -146,7 +146,7 @@ public class gun : MonoBehaviour
         bulletToShoot = Instantiate(ammo, muzzle.transform.position, Quaternion.identity);
         rb = bulletToShoot.GetComponent<Rigidbody>();
         ammoS = bulletToShoot.GetComponent<ammoScript>();
-        ammoS.getID(id);
+
         Vector3 temp = muzzle.transform.forward * projectileSpeed;
         rb.AddForce(temp, ForceMode.Impulse);
         bulletToShoot = null;
