@@ -21,7 +21,7 @@ public class gun : MonoBehaviour
 
     [SerializeField] private Transform bulletScale;
     private float timer = 0;
-    private float cooldown_gun=0.5f;
+    [SerializeField] private float cooldown_gun=0.5f;
 
     private void Awake()
     {

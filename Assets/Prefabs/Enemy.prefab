@@ -125,3 +125,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e72b475e93684543ad30da31d1b73c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  player: {fileID: 0}
+  movementSpeed: 1
+  health: 100
+  damage: 20
+  DoT_IS_Active: 0
+  dotCooldown: 0.35
+  damageFromDoT: 25

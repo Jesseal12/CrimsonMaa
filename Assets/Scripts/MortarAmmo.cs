@@ -5,6 +5,7 @@ public class MortarAmmo : MonoBehaviour
     private float bulletDmg;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private float maxHeight;
+    [SerializeField] private GameObject FirePuddle;
     public void getDMG(float dmg)
     {
         bulletDmg = dmg;
@@ -19,14 +20,14 @@ public class MortarAmmo : MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Enemy"))
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Enemy"))
         {
-
-
-            Destroy(collision.gameObject);
+            Instantiate(FirePuddle, gameObject.transform.position, Quaternion.identity);
             Destroy(gameObject);
 
         }
+
+    
     }
 
     /* 

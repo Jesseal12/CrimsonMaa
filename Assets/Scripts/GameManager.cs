@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -6,7 +7,9 @@ public class GameManager : MonoBehaviour
 
     public static GameManager GM;
 
-
+    [SerializeField] private bool level1;
+    [SerializeField] private bool level2;
+    [SerializeField] private bool level3;
 
     
     private void Awake()
@@ -23,7 +26,32 @@ public class GameManager : MonoBehaviour
 
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    [Serializable]
+    class PlayerSave
+    {
+        [SerializeField] private bool level1;
+        [SerializeField] private bool level2;
+        [SerializeField] private bool level3;
+
+
+    }
+
+
+
+
 }
-// Update is called once per frame
 
 
